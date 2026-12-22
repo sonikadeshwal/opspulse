@@ -236,7 +236,24 @@ Latest verified result: `16 pass, 0 fail` in ~1.4s.
 - **Fix:** Updated [`backend/src/models/Counter.js`](backend/src/models/Counter.js) to initialize the document with `{ $setOnInsert: { seq: startAt } }` before atomically incrementing with `$inc: { seq: 1 }`. Re-ran the full suite to confirm `INC-1001` is generated cleanly.
 
 ### Screenshots / Demo
-> **TODO before submitting:** Add screenshots of the Login screen, Operational Dashboard, Incident Detail timeline, Service Registry, and Public Status Board inside a `docs/screenshots/` folder and embed them here (or link a short screen recording / deployed preview URL).
+
+![OpsPulse Public Status Board](docs/screenshots/status-board.png)
+
+> **TODO before submitting:** Add screenshots of the Login screen, Operational Dashboard, Incident Detail timeline, and Service Registry inside `docs/screenshots/` (or link a short screen recording / deployed demo URL).
+
+---
+
+## Deployment (Free Tier: Atlas + Render + Vercel)
+
+1. **MongoDB Atlas (Database):** Create a free M0 cluster and copy the connection string (`MONGODB_URI`).
+2. **Render (Backend API — `render.yaml` included):**
+   - Connect your GitHub repository as a **Web Service** (`rootDir: backend`, `buildCommand: npm install`, `startCommand: npm start`).
+   - Set env vars: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` (auto-generated via Blueprint), and `CLIENT_ORIGIN` (your Vercel URL).
+   - Seed once: run `MONGODB_URI="<atlas-uri>" npm run seed` from your terminal.
+3. **Vercel (Frontend — `frontend/vercel.json` included):**
+   - Import the repo with **Root Directory:** `frontend`, **Build Command:** `npm run build`, **Output Directory:** `dist`.
+   - Set env var: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`.
+   - Deploy—SPA routes (`/login`, `/incidents/:id`, `/services`, `/status`) are handled by `frontend/vercel.json`.
 
 ---
 

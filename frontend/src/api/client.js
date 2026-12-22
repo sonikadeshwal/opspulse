@@ -1,4 +1,10 @@
 const TOKEN_KEY = 'opspulse_token';
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = RAW_API_BASE
+  ? RAW_API_BASE.endsWith('/api')
+    ? RAW_API_BASE
+    : `${RAW_API_BASE}/api`
+  : '/api';
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -32,7 +38,7 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
