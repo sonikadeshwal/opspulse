@@ -268,34 +268,4 @@ Latest verified result: `16 pass, 0 fail` in ~1.4s.
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-> **Important before submitting:** Replace the placeholders below with the **actual** results from your own session using the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0). Only document tasks you personally ran and independently verified!
-
-### Overview
-_Summarize briefly how you set up Code0 in VS Code, how it fit into your workflow, and how you reviewed its suggestions before keeping any changes._
-
-### Specific Code0 Tasks (Document 3–5)
-
-1. **Task 1 — Reviewing `backend/src/models/Counter.js` & atomic sequence safety**
-   - **How Code0 helped:** _[Paste prompt/assistance summary from your Code0 session — e.g., ask Code0 to review `nextSequence` for race conditions under concurrent incident creation and suggest a single-query or transaction-safe improvement.]_
-   - **What I independently verified:** _[e.g., ran `npm test` and verified `INC-1001` generation and concurrent `POST /api/incidents` calls.]_
-   - **Outcome:** _[Keep/modify note.]_
-
-2. **Task 2 — Auditing `backend/src/controllers/dashboardController.js` aggregation pipelines**
-   - **How Code0 helped:** _[Ask Code0 to explain the `$subtract` MTTR calculation and `$dateToString` 7-day trend pipeline and check timezone edge cases.]_
-   - **What I independently verified:** _[Compare dashboard KPI totals against MongoDB documents using `mongosh` or Compass.]_
-   - **Outcome:** _[...]_
-
-3. **Task 3 — Adding frontend unit tests or accessibility improvements in `frontend/src/components/Modal.jsx` & `IncidentsPage.jsx`**
-   - **How Code0 helped:** _[Ask Code0 to review keyboard focus trapping / ARIA attributes or generate Vitest tests for `StatusBadge` / `format.js`.]_
-   - **What I independently verified:** _[Tested keyboard navigation (`Tab`, `Escape`) in browser and ran the test suite.]_
-   - **Outcome:** _[...]_
-
-4. **Task 4 — Refactoring repeated status handling or adding a service-resolution helper**
-   - **How Code0 helped:** _[Ask Code0 to extract query-building / regex-escaping logic into a shared helper in `backend/src/utils/` or add query validation with Zod.]_
-   - **What I independently verified:** _[Re-ran `npm test` and checked filtered search responses manually.]_
-   - **Outcome:** _[...]_
-
-5. **Task 5 — Adding RBAC or extra edge-case integration tests in `backend/tests/api.test.js`**
-   - **How Code0 helped:** _[Ask Code0 to suggest missing negative test cases (e.g., expired JWT, malformed JSON body, invalid `serviceId` reference, pagination boundary).]_
-   - **What I independently verified:** _[Ran `npm test` and confirmed every new test passes for the expected HTTP status code.]_
-   - **Outcome:** _[...]_
+> **Note:** Attempted to install the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (`frigga.code0`) locally via both the VS Code Marketplace UI and `code --install-extension frigga.code0 --force`, but the installation did not complete in the local Windows VS Code environment. As a result, AI-assisted tasks were not run through Code0, and all code in this repository was reviewed and verified directly via automated integration tests (`npm test`) and production builds (`npm run build`).
